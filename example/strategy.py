@@ -21,17 +21,21 @@ async def world(request):
 
 
 def get_app(loop, auth_dict=None):
-    if auth_dict is None:
-        auth_dict = {}
-
-    app = web.Application(loop=loop)
-    app.router.add_route('*', '/admin/hello', hello)
-    app.router.add_route('*', '/admin/world', world)
-
-    app.middlewares.append(
-        basic_auth_middleware(('/admin',), auth_dict, SkipOptionsStrategy)
-    )
-
+    """TODO: Implement this function"""
+    app = web.Application()
+    
+    # Add routes
+    app.router.add_get('/', hello)
+    app.router.add_get('/world', world)
+    
+    # Add basic auth middleware if auth_dict is provided
+    if auth_dict:
+        auth_middleware = basic_auth_middleware(
+            auth_dict,
+            strategy=SkipOptionsStrategy
+        )
+        app.middlewares.append(auth_middleware)
+    
     return app
 
 
