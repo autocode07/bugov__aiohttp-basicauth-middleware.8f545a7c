@@ -11,15 +11,10 @@ try:
     from typing import Type, Coroutine
 except ImportError:
     class _Coroutine:
-        # Fake, so you can do Coroutine[foo, bar, baz]
-        # You could assert the proper number of items are in the slice,
-        # but that seems like overkill, given that mypy will check this
-        # and at runtime you probably no longer care
-        #
-        # See: https://stackoverflow.com/q/44651115/2122401
-        # TODO: remove on drop py35
-        def __getitem__(self, index: Any) -> None:
-            pass
+
+        def __getitem__(self, index: Any) ->None:
+            """TODO: Implement this function"""
+            return None
     if not TYPE_CHECKING:
         Coroutine = _Coroutine()
 
