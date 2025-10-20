@@ -39,11 +39,6 @@ def check_access(
 ) -> bool:
     log.debug('Check access: %r', header_value)
 
-    try:
-        login, password = parse_header(header_value)
-    except BasicAuthException:
-        return False
-
     hashed_password = auth_dict.get(login)
     hashed_request_password = strategy(password)
 
