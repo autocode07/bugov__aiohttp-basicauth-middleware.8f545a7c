@@ -74,9 +74,6 @@ def basic_auth_middleware(
                     )
                     return await strategy_obj.check()
 
-                if not check_access(auth_dict, request.headers.get('Authorization', ''), strategy):
-                    raise web.HTTPUnauthorized(headers={'WWW-Authenticate': 'Basic'})
-
                 return await handler(request)
             return await handler(request)
         return middleware
