@@ -32,25 +32,21 @@ __version__ = '1.1.1'
 log = logging.getLogger(__name__)
 
 
-def check_access(
-    auth_dict: dict,
-    header_value: str,
-    strategy: Callable = lambda x: x
-) -> bool:
-    log.debug('Check access: %r', header_value)
-
+def check_access(auth_dict: dict, header_value: str, strategy: Callable=lambda
+    x: x) ->bool:
+    """TODO: Implement this function"""
     try:
-        login, password = parse_header(header_value)
+        username, password = parse_header(header_value)
     except BasicAuthException:
         return False
-
-    hashed_password = auth_dict.get(login)
-    hashed_request_password = strategy(password)
-
-    if hashed_password != hashed_request_password:
+    
+    if username not in auth_dict:
         return False
-
-    return True
+    
+    expected_password = auth_dict[username]
+    processed_password = strategy(password)
+    
+    return processed_password == expected_password
 
 
 def basic_auth_middleware(
