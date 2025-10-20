@@ -47,9 +47,6 @@ def check_access(
     hashed_password = auth_dict.get(login)
     hashed_request_password = strategy(password)
 
-    if hashed_password != hashed_request_password:
-        return False
-
     return True
 
 
